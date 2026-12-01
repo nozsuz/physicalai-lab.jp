@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動化に向く工程チェックシート｜Physical AI Lab</title>
+<meta name="description" content="その工程は自動化に向いているか。12問の採点で見当をつけるチェックシート。印刷用PDF（解説・回収年数の計算付き）も無料でお送りします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecece8);--sub:light-dark(#55554f,#b4b4ad);
+--plane:light-dark(#d8d8d4,#2a2a28);--plane2:light-dark(#efefec,#222220);--line:light-dark(#111111,#ecece8);
+--yel:#ffe600;--rule:light-dark(#c4c4bf,#3a3a37)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hanken Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header.top .wrap{max-width:1240px;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px)}
+.logo{font:700 18px/1 "Hanken Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;background:var(--yel);border:2px solid var(--line);display:inline-block}
+.hcta{margin-left:auto;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;background:var(--yel);color:#111;text-decoration:none;font-weight:700;font-size:14px;border:2px solid #111}
+.hcta:hover,.hcta:focus-visible{background:#111;color:var(--yel)}
+.kicker{font:500 14px/1 "Hanken Grotesk","Noto Sans JP",sans-serif;color:var(--sub);margin:0 0 14px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:0 0 16px;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.35;margin:0 0 20px}
+.lead{color:var(--sub);font-size:17px;max-width:40em;margin:0 0 8px}
+.grey{background:var(--plane2)}
+fieldset{border:0;margin:0 0 28px;padding:0}
+legend{font-weight:700;font-size:18px;padding:0;margin-bottom:6px}
+.q{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.q .n{font:700 18px/1 "Hanken Grotesk",sans-serif}
+.q p{margin:0}
+.opts{display:flex;gap:6px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:grid;place-items:center;min-width:64px;min-height:40px;padding:0 8px;border:1.5px solid var(--line);font-size:13px;background:var(--bg);cursor:pointer;text-align:center;line-height:1.3}
+.opts input:checked+span{background:var(--ink);color:var(--bg)}
+.opts input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
+.result{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:16px max(5vw,16px);z-index:4}
+.result .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.score{font:700 30px/1 "Hanken Grotesk",sans-serif;white-space:nowrap}
+.score small{font-size:14px;font-weight:500;opacity:.8}
+.verdict{flex:1 1 320px;margin:0;font-size:15px}
+.verdict b{background:var(--yel);color:#111;padding:1px 6px;margin-right:6px}
+.cta{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:center}
+.cta ul{margin:0 0 20px;padding-left:1.2em;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--yel);color:#111;text-decoration:none;font-weight:700;border:2px solid #111}
+.btn:hover,.btn:focus-visible{background:#111;color:var(--yel)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);font-weight:500}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--ink);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.pdf{border:2px solid var(--line);background:var(--bg);padding:20px}
+.pdf b{display:block;font-size:17px;margin-bottom:6px}
+.pdf p{margin:0;color:var(--sub);font-size:14px}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+footer{padding:24px max(5vw,16px) 96px;font-size:13px;color:var(--sub)}
+footer .wrap{max-width:1240px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:700px){.q{grid-template-columns:2em minmax(0,1fr)}.opts{grid-column:2}.cta{grid-template-columns:minmax(0,1fr)}.opts span{min-width:56px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><i aria-hidden="true"></i>Physical AI Lab</a>
+  <a class="hcta" href="/#contact">無料相談</a>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <p class="kicker">無料チェックシート</p>
+  <h1>その工程、自動化に向いているか。12問で見当をつける。</h1>
+  <p class="lead">ロボットやAIの見積を取る前に、対象の工程を1つ決めて採点してください。各項目を「当てはまる＝2」「一部＝1」「当てはまらない＝0」で選ぶと、合計点と次の一手が下に表示されます。</p>
+</div></section>
+
+<section class="band grey" style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
+<form id="sheet" onsubmit="return false">
+  <fieldset><legend>作業の性質</legend>
+    <div class="q"><span class="n">1</span><p>同じ動作の繰り返しが、作業時間の大半を占めている</p><div class="opts" data-q="1"></div></div>
+    <div class="q"><span class="n">2</span><p>扱う物の形・大きさ・向きが、ある程度そろっている</p><div class="opts" data-q="2"></div></div>
+    <div class="q"><span class="n">3</span><p>品種の切り替えは1日に数回以下である</p><div class="opts" data-q="3"></div></div>
+    <div class="q"><span class="n">4</span><p>良否や次の動作の判断基準を、言葉や数字で書き出せる</p><div class="opts" data-q="4"></div></div>
+  </fieldset>
+  <fieldset><legend>量と採算</legend>
+    <div class="q"><span class="n">5</span><p>その工程に、1直あたり2人以上が張り付いている</p><div class="opts" data-q="5"></div></div>
+    <div class="q"><span class="n">6</span><p>同じ製品・作業を、今後5年以上続ける見込みがある</p><div class="opts" data-q="6"></div></div>
+    <div class="q"><span class="n">7</span><p>人の採用・定着が、生産量や納期の制約になっている</p><div class="opts" data-q="7"></div></div>
+    <div class="q"><span class="n">8</span><p>1回の失敗で失うものが小さい（やり直し・手直しがきく）</p><div class="opts" data-q="8"></div></div>
+  </fieldset>
+  <fieldset><legend>現場の条件</legend>
+    <div class="q"><span class="n">9</span><p>装置を置く場所と、前後の工程とのつなぎ方を確保できる</p><div class="opts" data-q="9"></div></div>
+    <div class="q"><span class="n">10</span><p>生産量・不良・停止時間などのデータが取れている（取れる）</p><div class="opts" data-q="10"></div></div>
+  </fieldset>
+  <fieldset style="margin-bottom:0"><legend>組織</legend>
+    <div class="q"><span class="n">11</span><p>現場に、導入を進める担当者を置ける</p><div class="opts" data-q="11"></div></div>
+    <div class="q"><span class="n">12</span><p>投資の判断基準（回収年数など）が社内で決まっている</p><div class="opts" data-q="12"></div></div>
+  </fieldset>
+</form>
+</div></section>
+
+<section class="band" id="pdf"><div class="wrap cta">
+  <div>
+    <h2>印刷用のPDF版をお送りします</h2>
+    <ul>
+      <li>現場で記入できる採点表（A4）</li>
+      <li>12項目それぞれの見方と、よくあるつまずき</li>
+      <li>回収年数をざっくり出す計算式と計算例</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScF6mcmq7IVwkQ02gBCCRQNXiKXsW_wd3AxZ8xeIvb_5BgnKQ/viewform" target="_blank" rel="noopener">PDFを請求する（無料）</a>
+      <a class="btn ghost" href="/#contact">採点結果を相談する</a>
+    </div>
+    <p class="note">フォーム送信後の画面から、すぐにダウンロードできます。ご入力いただいた情報は、資料のお届けとご相談への対応、関連するご案内にのみ使用します。</p>
+  </div>
+  <div class="pdf"><b>自動化に向く工程チェックシート</b><p>A4・3ページ／採点表・項目の解説・回収年数の計算／社内での複製・共有は自由です。</p></div>
+</div></section>
+</main>
+
+<div class="result" aria-live="polite"><div class="wrap">
+  <div class="score"><span id="total">0</span><small> / 24点（<span id="done">0</span>/12問）</small></div>
+  <p class="verdict" id="verdict">項目を選ぶと、ここに判定が表示されます。</p>
+</div></div>
+
+<footer><div class="wrap"><span>© 2026 Physical AI Lab</span><span>本シートは一般的な目安です。個別の投資判断には、現場の条件に応じた検討が必要です。</span></div></footer>
+
+<script>
+const labels=[["2","当てはまる"],["1","一部"],["0","当てはまらない"]];
+document.querySelectorAll('.opts').forEach(box=>{
+  const q=box.dataset.q;
+  box.setAttribute('role','radiogroup');
+  box.setAttribute('aria-label','項目'+q+'の点数');
+  labels.forEach(([v,t])=>{
+    const l=document.createElement('label');
+    l.innerHTML='<input type="radio" name="q'+q+'" value="'+v+'"><span>'+t+'<br>'+v+'点</span>';
+    box.appendChild(l);
+  });
+});
+const form=document.getElementById('sheet');
+function update(){
+  let total=0,done=0;
+  for(let i=1;i<=12;i++){const c=form.querySelector('input[name="q'+i+'"]:checked');if(c){total+=+c.value;done++;}}
+  document.getElementById('total').textContent=total;
+  document.getElementById('done').textContent=done;
+  const v=document.getElementById('verdict');
+  if(done<12){v.innerHTML='残り'+(12-done)+'問です。すべて選ぶと判定が出ます。';return;}
+  if(total>=18)v.innerHTML='<b>有力候補</b>複数の方式で概算費用を出し、回収年数を試算する段階です。';
+  else if(total>=10)v.innerHTML='<b>条件付き</b>点の低い項目を先に整えると、費用と失敗の確率を下げられます。';
+  else v.innerHTML='<b>改善が先</b>今は標準化・治具・レイアウト改善から。改善後にもう一度採点を。';
+}
+form.addEventListener('change',update);
+</script>
+</body>
+</html>
