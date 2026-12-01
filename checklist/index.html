@@ -151,6 +151,12 @@ function update(){
   else v.innerHTML='<b>改善が先</b>今は標準化・治具・レイアウト改善から。改善後にもう一度採点を。';
 }
 form.addEventListener('change',update);
+// はがきDMのQRから来た場合は、DM経由の申込フォームに切り替える（申込数を経路別に数えるため）
+if(new URLSearchParams(location.search).get('src')==='dm'){
+  document.querySelectorAll('a[href*="1FAIpQLScF6mcmq7IVwkQ02gBCCRQNXiKXsW_wd3AxZ8xeIvb_5BgnKQ"]').forEach(a=>{
+    a.href='https://docs.google.com/forms/d/e/1FAIpQLSfM9APMpCQ_Kx1lP8gWD34Azkvnbo1CTwv0sB9O3KugiZaAkg/viewform';
+  });
+}
 </script>
 </body>
 </html>
