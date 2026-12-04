@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Physical AI Lab</title>
-<meta name="description" content="製造・物流現場のフィジカルAI（AIロボット・デジタルツイン）導入を、メーカーに依らない立場で投資判断から現場定着まで支援します。">
+<meta name="description" content="ロボットを買う前に、買うべきかを決める。機器を売らない立場で、製造・物流現場のフィジカルAI導入を、タクト・安全・総投資額・回収年数の物差しで判断し、導入から定着まで支援します。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:14px}
 nav a{text-decoration:none;padding:10px 0}
 nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-h1{font-size:clamp(30px,4vw,48px);line-height:1.2;margin:0 0 20px;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(30px,3.6vw,46px);line-height:1.25;margin:0 0 20px;font-weight:700;text-wrap:balance;word-break:auto-phrase}
 h2{font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:0 0 28px;font-weight:700;text-wrap:balance}
 h3{font-size:18px;line-height:1.45;margin:0 0 8px;font-weight:700}
 .lead{font-size:17px;color:var(--sub);max-width:34em;margin:0 0 28px}
@@ -48,11 +48,11 @@ h3{font-size:18px;line-height:1.45;margin:0 0 8px;font-weight:700}
 .issue{border-top:2px solid var(--line);padding-top:18px}
 .issue p{margin:0;color:var(--sub)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--line)}
-.steps li{padding:22px 20px 26px 0;border-right:1px solid var(--rule);margin-right:20px;position:relative}
-.steps li:last-child{border-right:0;margin-right:0}
+.steps>li{padding:22px 20px 26px 0;border-right:1px solid var(--rule);margin-right:20px;position:relative}
+.steps>li:last-child{border-right:0;margin-right:0}
 .term{font:500 14px/1 "Hanken Grotesk","Noto Sans JP",sans-serif;color:var(--sub);display:block;margin-bottom:14px}
-.steps li.entry .term{color:var(--ink)}
-.steps li.entry .term b{background:var(--yel);color:#111;padding:3px 7px;font-weight:700;margin-right:8px}
+.steps>li.entry .term{color:var(--ink)}
+.steps>li.entry .term b{background:var(--yel);color:#111;padding:3px 7px;font-weight:700;margin-right:8px}
 .steps p{margin:0;color:var(--sub);font-size:15px}
 .steps ul{margin:12px 0 0;padding-left:1.1em;font-size:14px;color:var(--sub)}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
@@ -99,28 +99,57 @@ th{width:9em;font-weight:500;color:var(--sub)}
 .btn.ghost:hover,.btn.ghost:focus-visible{background:var(--ink);color:var(--bg)}
 .facts{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
 .facts li{padding:14px 12px 0 0}
-.facts b{display:block;font:700 clamp(20px,2.2vw,26px)/1.2 "Hanken Grotesk","Noto Sans JP",sans-serif;white-space:nowrap}
+.facts b{display:block;font:700 clamp(16px,1.6vw,19px)/1.35 "Hanken Grotesk","Noto Sans JP",sans-serif}
 .facts span{display:block;font-size:13px;color:var(--sub);line-height:1.5;margin-top:4px}
 .deliv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);counter-reset:d}
 .deliv li{border:2px solid var(--line);padding:22px 20px;position:relative;counter-increment:d}
 .deliv li::before{content:counter(d);position:absolute;top:-2px;right:-2px;width:34px;height:34px;display:grid;place-items:center;background:var(--yel);color:#111;font:700 15px/1 "Hanken Grotesk",sans-serif;border:2px solid #111}
 .deliv b{display:block;font-size:18px;margin-bottom:8px;padding-right:28px}
 .deliv span{color:var(--sub);font-size:15px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--line)}
+.vs>div{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule)}
+.vs>div:nth-child(odd){color:var(--sub);padding-right:24px;border-right:1px solid var(--rule)}
+.vs>div:nth-child(even){padding-left:24px}
+.vs .hd{font:700 14px/1.4 "Hanken Grotesk","Noto Sans JP",sans-serif;color:var(--ink)!important;padding-top:14px;padding-bottom:14px}
+.vs .hd.us{background:var(--yel);color:#111!important;padding-left:24px}
+.vs b{display:block;color:var(--ink);margin-bottom:2px}
+.crit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.crit li{background:var(--bg);border:1px solid var(--rule);padding:22px}
+.crit .q{font:500 13px/1.5 "Hanken Grotesk","Noto Sans JP",sans-serif;color:var(--sub);display:block;margin-bottom:6px}
+.crit p{margin:0;color:var(--sub);font-size:15px}
+.sample{background:var(--bg);border:2px solid var(--line);padding:clamp(16px,2.4vw,28px)}
+.sample .tag{display:inline-block;background:var(--yel);color:#111;font-size:13px;font-weight:700;padding:2px 8px;margin-bottom:12px}
+.tscroll{overflow-x:auto}
+.cmp{min-width:640px;font-size:14px}
+.cmp th,.cmp td{padding:12px 10px 12px 0;width:auto}
+.cmp thead th{color:var(--ink);font-weight:700;border-bottom:2px solid var(--line)}
+.cmp td.ok{font-weight:700}
+.price{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule)}
+.price li{padding:14px 12px 0 0;font-size:13px;color:var(--sub)}
+.price b{display:block;color:var(--ink);font:700 18px/1.3 "Hanken Grotesk","Noto Sans JP",sans-serif;margin-top:2px}
+.qa{list-style:none;margin:0;padding:0;counter-reset:q;border-top:2px solid var(--line)}
+.qa li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule);counter-increment:q}
+.qa .ask{font-weight:700}
+.qa .ask::before{content:"Q" counter(q) "　";font-family:"Hanken Grotesk",sans-serif;color:var(--sub)}
+.qa .ans{color:var(--sub);font-size:15px}
+.qa .ans b{color:var(--ink)}
+@media(max-width:900px){.crit{grid-template-columns:repeat(2,minmax(0,1fr))}.price{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}.vs>div:nth-child(odd){border-right:0;padding-right:0}.vs>div:nth-child(even){padding-left:0}.vs .hd.us{padding-left:12px}.crit{grid-template-columns:minmax(0,1fr)}.qa li{grid-template-columns:minmax(0,1fr);gap:6px}.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:24px max(5vw,16px);font-size:13px;color:var(--sub)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2){border-right:0;margin-right:0}.steps li:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>li:nth-child(2){border-right:0;margin-right:0}.steps>li:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:760px){.hero .wrap,.fit,.profile,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cols3,.principles{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;gap:16px}}
 @media(max-width:900px){.deliv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.deliv{grid-template-columns:minmax(0,1fr)}.hcta{margin-left:auto}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-right:0;margin-right:0;border-top:1px solid var(--rule)}.steps li:first-child{border-top:0}th{width:6.5em}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps>li{border-right:0;margin-right:0;border-top:1px solid var(--rule)}.steps>li:first-child{border-top:0}th{width:6.5em}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i aria-hidden="true"></i>Physical AI Lab</a>
   <nav aria-label="ページ内">
-    <a href="#issues">課題</a><a href="#service">サービス</a><a href="#diagnosis">導入診断</a><a href="#approach">進め方</a><a href="#about">代表プロフィール</a><a href="/checklist/">チェックシート</a>
+    <a href="#doubts">ほかの相談先との違い</a><a href="#criteria">判断の物差し</a><a href="#sample">成果物の見本</a><a href="#service">サービス</a><a href="#questions">相談先を選ぶ質問</a><a href="#about">代表</a>
   </nav>
   <a class="hcta" href="#contact">無料相談</a>
 </div></header>
@@ -128,13 +157,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main id="top">
 <section class="band hero"><div class="wrap">
   <div>
-    <h1>フィジカルAIの導入を、投資判断から現場定着まで。</h1>
-    <p class="lead">製造・物流現場へのAIロボット・デジタルツインの導入を、特定のメーカーやSIerに依らない立場で支援します。まずは1か月の導入診断で、どの工程を・いくらで・どこまで自動化すべきかを明らかにします。</p>
-    <div class="ctas"><a class="btn" href="#contact">無料で30分相談する</a><a class="btn ghost" href="#diagnosis">導入診断の中身を見る</a></div>
+    <h1><span style="white-space:nowrap">ロボットを買う前に、</span><br><span style="white-space:nowrap">買うべきかを決める。</span></h1>
+    <p class="lead">話題のロボットを並べて選ぶ前に、まず御社のラインの数字（必要タクト・稼働率・品種数・安全条件・人件費）から、自動化する価値があるかを判断します。機器を売らない立場なので、「今は入れない」という結論も同じ重みでお出しします。</p>
+    <div class="ctas"><a class="btn" href="#contact">無料で30分相談する</a><a class="btn ghost" href="#sample">成果物の見本を見る</a></div>
     <ul class="facts">
-      <li><b>機器販売 0</b><span>メーカー・SIerから中立</span></li>
-      <li><b>1か月</b><span>投資判断の材料がそろう</span></li>
-      <li><b>4段階</b><span>診断から定着まで伴走</span></li>
+      <li><b>機器販売 0</b><span>ロボット・設備は販売しない</span></li>
+      <li><b>物差しを公開</b><span>判断の基準をこのページに明記</span></li>
+      <li><b>見送りも提案</b><span>回収できない案は推さない</span></li>
     </ul>
   </div>
   <figure style="margin:0">
@@ -192,12 +221,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </figure>
 </div></section>
 
-<section class="band grey" id="issues"><div class="wrap">
-  <h2>現場の自動化が進まない、3つの理由</h2>
-  <div class="cols3">
-    <div class="issue"><h3>PoCを重ねても投資判断に至らない</h3><p>設備投資は数千万〜数億円規模。効果が読めないまま実証だけが続き、本番導入の決裁に進めない。</p></div>
-    <div class="issue"><h3>現場（OT）と最新AI（IT）をつなぐ人がいない</h3><p>PLCや安全基準を知る人と、AIモデルやシミュレーションを扱える人が、社内で分断されている。</p></div>
-    <div class="issue"><h3>提案が製品ありきで、ROIが比べられない</h3><p>メーカーやSIerの提案は自社製品が前提になりがち。中立な比較軸がないまま選定が進む。</p></div>
+<section class="band grey" id="doubts"><div class="wrap">
+  <h2>その提案に、引っかかりを感じていませんか</h2>
+  <p class="lead">ロボット導入の相談先は増えました。ただ、相談の入口が「どの機種にするか」になっていると、本当に決めるべきこと（そもそも自動化すべきか、いくらまでなら回収できるか）が後回しになります。</p>
+  <div class="vs" role="table" aria-label="よくある進め方とPhysical AI Labの進め方の比較">
+    <div class="hd" role="columnheader">よくある進め方</div><div class="hd us" role="columnheader">Physical AI Labの進め方</div>
+    <div role="cell"><b>機種のカタログから相談が始まる</b>人型・四足・協働アームなど、扱える機種の多さが強みとして語られる。</div>
+    <div role="cell"><b>工程の数字から始める</b>必要タクト、品種切替、対象物のばらつき、安全条件を先に測り、機種はその後に決めます。人と治具の改善で足りるなら、それを提案します。</div>
+    <div role="cell"><b>デモ動画で判断を求められる</b>メーカーの展示場で動く映像はあっても、自社の品種・速度で動く根拠が示されない。</div>
+    <div role="cell"><b>自社の条件で確かめる</b>御社の対象物・レイアウト・タクトでシミュレーションし、足りなければ「足りない」と数字で示します。</div>
+    <div role="cell"><b>価格はロボット本体の目安だけ</b>ハンド、周辺装置、安全対策、システム構築、教育の費用は後から出てくる。</div>
+    <div role="cell"><b>総投資額で比べる</b>本体以外のすべてを含めた総額と、人件費や稼働率が変わったときの回収年数の幅まで示します。</div>
+    <div role="cell"><b>実績は「支援社数」で語られる</b>何をどこまで支援し、結果どうなったのかが見えない。</div>
+    <div role="cell"><b>判断の基準と成果物を見せる</b>何を見て判断するか、1か月後に何が手元に残るかを、このページで公開しています。</div>
+  </div>
+</div></section>
+
+<section class="band" id="criteria"><div class="wrap">
+  <h2>判断の物差しを、すべて公開します</h2>
+  <p class="lead">導入診断では、次の6つで自動化案を評価します。どれか1つでも満たせない案は、どれほど話題の機種でも推しません。</p>
+  <ul class="crit">
+    <li><span class="q">01　速度</span><h3>タクトと実効稼働率</h3><p>ロボット単体の速さではなく、段取り替え・チョコ停・リトライを含めた実効稼働率で、必要タクトを満たすかを見ます。</p></li>
+    <li><span class="q">02　つかむ・見る</span><h3>対象物と把持・認識の難度</h3><p>形・硬さ・向き・包装のばらつきを品目ごとに洗い出し、ハンドとビジョンで扱える範囲と、人に残す範囲を分けます。</p></li>
+    <li><span class="q">03　変化</span><h3>品種切替と将来の変化</h3><p>切替の回数と時間、今後の品種増や製品寿命を踏まえ、専用機か汎用構成かを決めます。</p></li>
+    <li><span class="q">04　安全</span><h3>安全とリスクアセスメント</h3><p>ISO 10218・ISO/TS 15066と労働安全衛生規則（80W超の産業用ロボット）を前提に、柵の要否や協働運転の可否を用途ごとに判断します。</p></li>
+    <li><span class="q">05　費用</span><h3>総投資額</h3><p>本体、ハンド、周辺装置、安全設備、システム構築、据付、教育、保守まで含めた総額で比べます。</p></li>
+    <li><span class="q">06　回収</span><h3>回収年数とその幅</h3><p>人件費・稼働率・生産量が想定から外れたときに、回収年数がどこまで延びるかまで示し、決裁の前提をはっきりさせます。</p></li>
+  </ul>
+</div></section>
+
+<section class="band grey" id="sample"><div class="wrap">
+  <h2>成果物の見本：自動化方式の比較表</h2>
+  <p class="lead">導入診断の報告書に入る比較表の一部です。同じ工程に対して複数の方式を同じ物差しで並べ、推奨と、推奨しない理由を明記します。</p>
+  <div class="sample">
+    <span class="tag">見本　数値はすべて架空の例です</span>
+    <p style="margin:0 0 14px;font-weight:700">対象：弁当工場の盛付工程（1ライン・2交代・作業者6名／必要タクト4秒・1日12品目）</p>
+    <div class="tscroll"><table class="cmp">
+      <thead><tr><th scope="col">方式</th><th scope="col">タクト</th><th scope="col">対象物</th><th scope="col">総投資額</th><th scope="col">回収年数</th><th scope="col">判定</th></tr></thead>
+      <tbody>
+        <tr><td>人型ロボット 3台</td><td>未達（約9秒）</td><td>柔らかい具材で失敗多い</td><td>約9,000万円</td><td>回収できない</td><td>推奨しない</td></tr>
+        <tr><td>協働ロボット＋ビジョン 4台</td><td>達成（3.8秒）</td><td>12品目中9品目に対応</td><td>約1億1,000万円</td><td>3.1〜4.6年</td><td class="ok">推奨（段階導入）</td></tr>
+        <tr><td>専用盛付機 2台</td><td>達成（2.5秒）</td><td>12品目中5品目のみ</td><td>約1億4,000万円</td><td>5.8年〜</td><td>品目が固定なら再検討</td></tr>
+        <tr><td>人＋治具・レイアウト改善</td><td>達成（4.0秒）</td><td>全品目</td><td>約800万円</td><td>0.8年</td><td class="ok">先行して実施</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap" style="margin-top:14px">報告書では、この表の前提（人件費、稼働率、品目別の可否）と、回収年数の幅が生まれる条件を、すべて明記します。</p>
   </div>
 </div></section>
 
@@ -211,9 +279,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </ol>
 </div></section>
 
-<section class="band diag" id="diagnosis"><div class="wrap">
+<section class="band grey diag" id="diagnosis"><div class="wrap">
   <h2>導入診断で、1か月後に手元に残るもの</h2>
-  <p class="lead" style="margin-bottom:32px">期間と範囲をあらかじめ決めて進めるので、追加費用がふくらむことはありません。診断の結果、自動化を見送るべきと分かることも、成果のひとつです。</p>
+  <p class="lead" style="margin-bottom:32px">診断の結果、自動化を見送るべきと分かることも、成果のひとつです。</p>
   <ol class="deliv">
     <li><b>工程の分解図</b><span>対象工程を作業単位に分け、自動化できる作業・人が残るべき作業を切り分けます。</span></li>
     <li><b>投資対効果の試算</b><span>省人化効果・投資額・回収期間を、複数の自動化案ごとに比較できる形で示します。</span></li>
@@ -222,16 +290,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </ol>
 </div></section>
 
-<section class="band grey" id="approach"><div class="wrap">
-  <h2>進め方の原則</h2>
-  <div class="principles">
-    <div><h3>機器を売らない</h3><p>ロボットや設備の販売は行いません。メーカー・SIerの提案を同じ物差しで比較し、投資判断の材料をそろえます。</p></div>
-    <div><h3>シミュレーションで先に確かめる</h3><p>実機を買う前に、デジタルツインで動作・タクト・レイアウトを検証し、失敗のコストを小さくします。</p></div>
-    <div><h3>小さく始めて広げる</h3><p>1工程・1か月の診断から始め、効果を確かめながら検証・本番・横展開へと段階的に進みます。</p></div>
-  </div>
+<section class="band" id="questions"><div class="wrap">
+  <h2>相談先を選ぶ前に、聞いてほしい6つの質問</h2>
+  <p class="lead">どの相談先にも、この質問を投げてみてください。答えが曖昧なら、提案の中身も曖昧なことが多いはずです。右側は私たちの答えです。</p>
+  <ol class="qa">
+    <li><span class="ask">機種や方式を選ぶ基準を、書面で示せますか</span><span class="ans"><b>示せます。</b>このページの6つの物差しを、報告書では御社の数字に置き換えて示します。</span></li>
+    <li><span class="ask">提示された金額に、何が含まれていますか</span><span class="ans">ロボット本体だけでなく、ハンド・周辺装置・安全設備・システム構築・据付・教育・保守を含めた<b>総投資額</b>で示します。</span></li>
+    <li><span class="ask">タクトと稼働率は、どんな前提で計算していますか</span><span class="ans">段取り替えや停止を含めた<b>実効稼働率</b>で計算し、前提を報告書に書きます。</span></li>
+    <li><span class="ask">安全のリスクアセスメントは、誰がどの規格で行いますか</span><span class="ans">ISO 10218・ISO/TS 15066と労働安全衛生規則を前提に、<b>要件の整理とSIerの設計の確認</b>を私たちが担います。</span></li>
+    <li><span class="ask">「導入しない方がよい」と提案したことはありますか</span><span class="ans"><b>見送りも成果のひとつです。</b>回収できない案、人と治具の改善で足りる案は、その理由とともにそう報告します。</span></li>
+    <li><span class="ask">担当者は、現場の制御・安全とAIの両方を見られますか</span><span class="ans">代表がAIとデータの設計を担い、PLC・安全・シミュレーションは各分野の専門家と<b>案件ごとにチームを組んで</b>対応します。</span></li>
+  </ol>
 </div></section>
 
-<section class="band"><div class="wrap fit">
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap fit">
   <div>
     <h2>このような企業・工程に</h2>
     <p style="color:var(--sub);margin:0">中堅から大手の製造業・物流企業の、経営層・生産技術・物流企画の方からのご相談をお受けしています。</p>
