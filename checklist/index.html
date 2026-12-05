@@ -69,6 +69,13 @@ footer{padding:24px max(5vw,16px) 96px;font-size:13px;color:var(--sub)}
 footer .wrap{max-width:1240px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media(max-width:700px){.q{grid-template-columns:2em minmax(0,1fr)}.opts{grid-column:2}.cta{grid-template-columns:minmax(0,1fr)}.opts span{min-width:56px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:700px){
+  .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.35fr);gap:6px}
+  .opts span{min-width:0;min-height:52px;font-size:13.5px;padding:0 4px;white-space:nowrap}
+  .btn{width:100%}
+  header.top .wrap{padding:10px 16px;gap:12px}
+}
 </style>
 </head>
 <body>

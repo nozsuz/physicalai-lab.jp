@@ -227,12 +227,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.deliv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.deliv{grid-template-columns:minmax(0,1fr)}.hcta{margin-left:auto}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps>li{border-right:0;margin-right:0;border-top:1px solid var(--rule)}.steps>li:first-child{border-top:0}th{width:6.5em}}
+
+/* ===== mobile ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[id]{scroll-margin-top:84px}
+h2,h3{word-break:auto-phrase}
+.menu{display:none}
+@media(max-width:760px){
+  header.top .wrap{flex-wrap:nowrap;gap:12px;padding:10px 16px}
+  .logo{font-size:17px;margin-right:auto}
+  .hcta{order:2;min-height:44px;padding:0 14px}
+  .menu{order:3;display:inline-grid;align-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:transparent;border:1px solid var(--rule);color:var(--ink);cursor:pointer}
+  .menu span{display:block;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+  .menu[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--rule);font-size:16px;padding:4px 16px 12px;max-height:calc(100vh - 64px);overflow:auto}
+  nav.open{display:flex}
+  nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+  nav a:last-child{border-bottom:0}
+  [id]{scroll-margin-top:72px}
+  .ctas .btn{flex:1 1 100%;justify-content:center}
+  .lead{font-size:16px}
+  .facts{grid-template-columns:minmax(0,1fr);margin-top:24px}
+  .facts li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .facts b{flex:0 0 7.5em;font-size:16px}
+  .facts span{margin-top:0}
+  .crit li{padding:18px}
+  .tscroll{overflow:visible}
+  .cmp{min-width:0;width:100%}
+  .cmp thead{display:none}
+  .cmp tbody tr{display:block;border:1px solid var(--rule);padding:12px 14px;margin-bottom:12px}
+  .cmp td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:5px 0;border:0;width:auto}
+  .cmp td::before{content:attr(data-label);color:var(--sub);font-size:13px}
+  .cmp td:first-child{font-weight:700;font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:4px}
+  .cmp td:first-child::before{display:none}
+  .cmp td:first-child{display:block}
+  footer .wrap{flex-direction:column;gap:6px}
+  footer a{display:inline-block;padding:10px 0}
+  .vs .hd{display:none}
+  .vs>div{padding:14px 0!important;border-right:0!important}
+  .vs>div:nth-child(odd)::before,.vs>div:nth-child(even)::before{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;margin-bottom:8px}
+  .vs>div:nth-child(odd)::before{content:"よくある進め方";border:1px solid var(--rule);color:var(--sub)}
+  .vs>div:nth-child(even)::before{content:"Physical AI Labの進め方";background:var(--yel);color:#111}
+  .vs>div:nth-child(even){border-bottom:2px solid var(--line)}
+  .qa .ask,.crit h3{word-break:auto-phrase}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i aria-hidden="true"></i>Physical AI Lab</a>
-  <nav aria-label="ページ内">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav id="gnav" aria-label="ページ内">
     <a href="#doubts">ほかの相談先との違い</a><a href="#criteria">判断の物差し</a><a href="#sample">成果物の見本</a><a href="#service">サービス</a><a href="#questions">相談先を選ぶ質問</a><a href="#about">代表</a>
   </nav>
   <a class="hcta" href="#contact">無料相談</a>
@@ -344,10 +391,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="tscroll"><table class="cmp">
       <thead><tr><th scope="col">方式</th><th scope="col">タクト</th><th scope="col">対象物</th><th scope="col">総投資額</th><th scope="col">回収年数</th><th scope="col">判定</th></tr></thead>
       <tbody>
-        <tr><td>人型ロボット 3台</td><td>未達（約9秒）</td><td>柔らかい具材で失敗多い</td><td>約9,000万円</td><td>回収できない</td><td>推奨しない</td></tr>
-        <tr><td>協働ロボット＋ビジョン 4台</td><td>達成（3.8秒）</td><td>12品目中9品目に対応</td><td>約1億1,000万円</td><td>3.1〜4.6年</td><td class="ok">推奨（段階導入）</td></tr>
-        <tr><td>専用盛付機 2台</td><td>達成（2.5秒）</td><td>12品目中5品目のみ</td><td>約1億4,000万円</td><td>5.8年〜</td><td>品目が固定なら再検討</td></tr>
-        <tr><td>人＋治具・レイアウト改善</td><td>達成（4.0秒）</td><td>全品目</td><td>約800万円</td><td>0.8年</td><td class="ok">先行して実施</td></tr>
+        <tr><td data-label="方式">人型ロボット 3台</td><td data-label="タクト">未達（約9秒）</td><td data-label="対象物">柔らかい具材で失敗多い</td><td data-label="総投資額">約9,000万円</td><td data-label="回収年数">回収できない</td><td data-label="判定">推奨しない</td></tr>
+        <tr><td data-label="方式">協働ロボット＋ビジョン 4台</td><td data-label="タクト">達成（3.8秒）</td><td data-label="対象物">12品目中9品目に対応</td><td data-label="総投資額">約1億1,000万円</td><td data-label="回収年数">3.1〜4.6年</td><td data-label="判定" class="ok">推奨（段階導入）</td></tr>
+        <tr><td data-label="方式">専用盛付機 2台</td><td data-label="タクト">達成（2.5秒）</td><td data-label="対象物">12品目中5品目のみ</td><td data-label="総投資額">約1億4,000万円</td><td data-label="回収年数">5.8年〜</td><td data-label="判定">品目が固定なら再検討</td></tr>
+        <tr><td data-label="方式">人＋治具・レイアウト改善</td><td data-label="タクト">達成（4.0秒）</td><td data-label="対象物">全品目</td><td data-label="総投資額">約800万円</td><td data-label="回収年数">0.8年</td><td data-label="判定" class="ok">先行して実施</td></tr>
       </tbody>
     </table></div>
     <p class="cap" style="margin-top:14px">報告書では、この表の前提（人件費、稼働率、品目別の可否）と、回収年数の幅が生まれる条件を、すべて明記します。</p>
@@ -447,5 +494,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap"><span>© 2026 Physical AI Lab</span><span><a href="https://x.com/physicalailabjp" rel="me noopener" target="_blank">X（@physicalailabjp）</a></span><span>お問い合わせでいただいた情報は、ご返信とご相談の対応にのみ使用します。</span></div></footer>
+<script>
+(()=>{const b=document.querySelector('.menu'),n=document.getElementById('gnav');if(!b||!n)return;
+const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')};
+b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+</script>
 </body>
 </html>
